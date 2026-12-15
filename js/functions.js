@@ -1,32 +1,51 @@
-$(function(){
-    $('.vertical-nav-btn').click(function(){
-        $(this).toggleClass('active');
+const share = document.querySelector(".share");
+const shareToggle = document.querySelector(".share__toggle");
+const shareMenu = document.querySelector(".share__menu");
 
-        $('.vertical-nav').toggleClass('active');
-
-        $('.vertical-nav-overlay').toggleClass('active');
-
-        return false;
-    })
-    $(document).mouseup(function (e){
-        var container = $(".vertical-nav-btn");
-        if (!container.is(e.target) && container.has(e.target).length === 0){
-            container.removeClass('active');
-            $('.vertical-nav-overlay').removeClass('active');
-            $('.vertical-nav').removeClass('active');
-        }
-    });
-});
-function CopyLink()
-{
-    try {
-        var copyText = "https://vlad-kusb.github.io/anigrum/";
-        navigator.clipboard.writeText(copyText);
-        console.log('Link was copy)))');
-        alert("Ссылка скопирована в буфер обмена)\nI love you :3 ");
-    }
-    catch (err) {
-    console.log('Sorry, boss, i cant copy error:\n', err);
-    alert("Что-то пошло не так, ссылку не удалось скопировать(((\nПрости меня, юзверь");
-    }
+function setShareMenu(open) {
+    shareToggle.setAttribute("aria-expanded", String(open));
+    shareMenu.classList.toggle("is-open", open);
 }
+
+shareToggle.addEventListener("click", () => {
+    const open = shareToggle.getAttribute("aria-expanded") !== "true";
+    setShareMenu(open);
+});
+
+document.addEventListener("click", (event) => {
+    if (!share.contains(event.target)) {
+        setShareMenu(false);
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        setShareMenu(false);
+        shareToggle.focus();
+    }
+});
+
+const copyButton = document.querySelector("[data-copy-link]");
+
+copyButton.addEventListener("click", async () => {
+    const link = "https://vlad-kusb.github.io/anigrum/";
+
+    try {
+        await navigator.clipboard.writeText(link);
+    } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = link;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.append(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+    }
+
+    copyButton.title = "Ссылка скопирована";
+    setTimeout(() => {
+        copyButton.title = "Скопировать ссылку";
+    }, 1800);
+});
