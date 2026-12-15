@@ -187,6 +187,14 @@ h1 {
     fill: none;
 }
 
+.brand-icon--vk {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    padding-right: 2px;
+}
+
 .share__toggle svg circle,
 .share__link:nth-child(n+3) svg path {
     fill: currentColor;
